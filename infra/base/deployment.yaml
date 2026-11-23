@@ -134,6 +134,13 @@ spec:
                 secretKeyRef:
                   name: celluloid
                   key: OPENROUTER_API_KEY
+          resources:
+            requests:
+              cpu: 250m
+              memory: 1Gi
+            limits:
+              cpu: "2"
+              memory: 4Gi
           readinessProbe:
             httpGet:
               path: /
