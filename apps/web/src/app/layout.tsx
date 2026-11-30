@@ -33,6 +33,10 @@ const lexend = localFont({
 export const metadata: Metadata = {
   title: "Celluloid",
   description: "Video annotation platform for education",
+  verification: {
+    // Google Search Console ownership token
+    google: "DEyrIB9XsDww7qtsblhxqgtL4xZvo0PUdlT7LfK1lU8",
+  },
 };
 
 export default async function RootLayout({
