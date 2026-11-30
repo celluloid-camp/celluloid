@@ -1,5 +1,19 @@
 # Changelog
 
+## [3.14.0](https://github.com/celluloid-camp/celluloid/compare/celluloid-v3.13.1...celluloid-v3.14.0) (2026-11-30)
+
+
+### Features
+
+* **web:** add Google Search Console site verification meta tag ([4ee3975](https://github.com/celluloid-camp/celluloid/commit/4ee3975cf690df791054808dc837bce1dd5556e2))
+* **web:** add Quiztr developer credit on celluloid.huma-num.fr ([a76e8dd](https://github.com/celluloid-camp/celluloid/commit/a76e8dda196602579400cee3c73fe922841960ad))
+
+
+### Bug Fixes
+
+* **infra:** add cpu/memory limits to web deployment ([0824235](https://github.com/celluloid-camp/celluloid/commit/08242358edb5c852e13b5d9be1d24e7e185e1401))
+* **infra:** serve celluloid.huma-num.fr directly and drop broken redirect ([c5fcf5f](https://github.com/celluloid-camp/celluloid/commit/c5fcf5f2e5ab21a907bd484cfac6b33043c6b0b7))
+
 ## [3.13.1](https://github.com/celluloid-camp/celluloid/compare/celluloid-v3.13.0...celluloid-v3.13.1) (2026-11-18)
 
 
