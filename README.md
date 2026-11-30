@@ -116,7 +116,7 @@ bun run build
 bun run start
 ```
 
-You can access your app at http://localhost:3000.
+You can access your app at http://localhost:3100.
 
 ### Building and starting the application as a docker Container
 

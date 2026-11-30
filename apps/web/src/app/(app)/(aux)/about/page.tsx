@@ -1,7 +1,7 @@
 import { Box, Link, Typography } from "@mui/material";
 import Grid from "@mui/material/Grid";
 import Image from "next/image";
-import { useTranslations } from "next-intl";
+import { getLocale, getTranslations } from "next-intl/server";
 import type * as React from "react";
 import euFunded from "@/images/about/eu_funded_en.jpg";
 import logoFsm from "@/images/about/logo-fsm.jpg";
@@ -12,9 +12,60 @@ import mshparisnordLogo from "@/images/about/logo-MSH-Paris-Nord-2025.png";
 import logoOscars from "@/images/about/logo-oscars.jpg";
 import logoUL from "@/images/about/logo-ul.png";
 import { OpenEditionLogo } from "@/images/OpenEdition";
+import { shouldShowDeveloperCredit } from "@/lib/developer-credit";
+import { getQuiztrUrl } from "@/lib/quiztr";
 
-export default function About() {
-  const t = useTranslations();
+export default async function About() {
+  const t = await getTranslations();
+  const locale = await getLocale();
+  const showDeveloperCredit = await shouldShowDeveloperCredit();
+
+  // Shared by both locales: fr uses canevas/oasis/younes, en uses canevas/mshpn,
+  // so the handlers live outside the call to cover the union of tags.
+  const opensourceTags = {
+    canevas: (chunks: React.ReactNode) => (
+      <Link
+        href="https://canevas.hypotheses.org/a-propos"
+        target="_blank"
+        rel="noreferrer"
+      >
+        {chunks}
+      </Link>
+    ),
+    oasis: (chunks: React.ReactNode) => (
+      <Link
+        href="https://oscars-project.eu/projects/oasis-open-audiovisual-science-innovation-scheme"
+        target="_blank"
+        rel="noreferrer"
+      >
+        {chunks}
+      </Link>
+    ),
+    mshpn: (chunks: React.ReactNode) => (
+      <Link
+        href="https://www.mshparisnord.fr/programmes/consortium-humanum-cannevas/"
+        target="_blank"
+        rel="noreferrer"
+      >
+        {chunks}
+      </Link>
+    ),
+    younes: (chunks: React.ReactNode) => (
+      <Link
+        href="https://github.com/younes200"
+        target="_blank"
+        rel="noreferrer"
+      >
+        {chunks}
+      </Link>
+    ),
+    // rel="noopener" only: noreferrer would hide the referrer from Quiztr
+    quiztr: (chunks: React.ReactNode) => (
+      <Link href={getQuiztrUrl(locale)} target="_blank" rel="noopener">
+        {chunks}
+      </Link>
+    ),
+  };
 
   return (
     <div
@@ -58,44 +109,12 @@ export default function About() {
           pt: 1,
         }}
       >
-        {t.rich("about.opensource.prefix", {
-          canevas: (chunks) => (
-            <Link
-              href="https://canevas.hypotheses.org/a-propos"
-              target="_blank"
-              rel="noreferrer"
-            >
-              {chunks}
-            </Link>
-          ),
-          oasis: (chunks) => (
-            <Link
-              href="https://oscars-project.eu/projects/oasis-open-audiovisual-science-innovation-scheme"
-              target="_blank"
-              rel="noreferrer"
-            >
-              {chunks}
-            </Link>
-          ),
-          mshpn: (chunks) => (
-            <Link
-              href="https://www.mshparisnord.fr/programmes/consortium-humanum-cannevas/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              {chunks}
-            </Link>
-          ),
-          younes: (chunks) => (
-            <Link
-              href="https://github.com/younes200"
-              target="_blank"
-              rel="noreferrer"
-            >
-              {chunks}
-            </Link>
-          ),
-        })}
+        {t.rich(
+          showDeveloperCredit
+            ? "about.opensource.prefixWithCredit"
+            : "about.opensource.prefix",
+          opensourceTags,
+        )}
       </Typography>
       <Typography
         variant="subtitle1"

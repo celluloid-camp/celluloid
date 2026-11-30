@@ -1,12 +1,21 @@
+import path from "node:path";
 import { withSentryConfig } from "@sentry/nextjs";
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 import { withWorkflow } from "workflow/next";
 import "./src/env";
 
+// Monorepo root (where bun.lock lives). Pinned so Next does not pick up a
+// lockfile from a parent directory as the workspace root.
+const workspaceRoot = path.join(__dirname, "../..");
+
 const nextConfig = {
   /* config options here */
   output: "standalone",
+  outputFileTracingRoot: workspaceRoot,
+  turbopack: {
+    root: workspaceRoot,
+  },
   typescript: {
     ignoreBuildErrors: true,
   },

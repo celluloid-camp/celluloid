@@ -3,7 +3,8 @@
     "intro": "Le développement de <celluloid>Celluloid</celluloid> est piloté par Michaël Bourgatte et Laurent Tessier dans le cadre d'un <consortium>Consortium Huma-Num</consortium> pluridisciplinaire réunissant des chercheuses et chercheurs mobilisant des corpus audiovisuels.",
     "opensource": {
       "github": "Celluloid est un projet Open Source en Humanités numériques. L'ensemble du code est accessible librement sur <github>GitHub</github>",
-      "prefix": "La version 2.0, dite 'Alphaville', ainsi que ses développements successifs, sont réalisés dans le cadre du consortium Huma-Num <canevas>CANEVAS</canevas> et du projet européen Eosc-Oscars <oasis>OASIS</oasis>  (hébergés par la Maison des Sciences Humaines et sociales Paris Nord) Cette version est développée par <younes>Younès Benomar</younes>"
+      "prefix": "La version 2.0, dite 'Alphaville', ainsi que ses développements successifs, sont réalisés dans le cadre du consortium Huma-Num <canevas>CANEVAS</canevas> et du projet européen Eosc-Oscars <oasis>OASIS</oasis>  (hébergés par la Maison des Sciences Humaines et sociales Paris Nord) Cette version est développée par <younes>Younès Benomar</younes>",
+      "prefixWithCredit": "La version 2.0, dite 'Alphaville', ainsi que ses développements successifs, sont réalisés dans le cadre du consortium Huma-Num <canevas>CANEVAS</canevas> et du projet européen Eosc-Oscars <oasis>OASIS</oasis>  (hébergés par la Maison des Sciences Humaines et sociales Paris Nord) Cette version est développée par <younes>Younès Benomar</younes>, créateur de <quiztr>Quiztr</quiztr>."
     },
     "support": "La version 1.0 de Celluloid dite 'Pierrot', ainsi que ses développements successifs, ont bénéficié du soutien de l'Institut Catholique de Paris, de la Fondation Saint Matthieu et de l'incubateur La Paillasse. Cette version a été développée par Erwan Queffélec avec la participation de Jean-Frédéric Bruzek, Souleymane Thiam et de Guillaume Aichhorn.",
     "title": "À propos"
@@ -67,6 +68,7 @@
   },
   "footer": {
     "copyright": "<link>CC BY-NC</link> 2026 Consortium Canevas",
+    "developerCredit": "<quiztr>Quiztr, la révision adaptative en 5 minutes par jour</quiztr>",
     "legalNotice": "Mention légales",
     "termsAndConditions": "Conditions Générales d'Utilisation"
   },
