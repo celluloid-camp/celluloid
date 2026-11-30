@@ -7,18 +7,26 @@ import {
   Stack,
   Typography,
 } from "@mui/material";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import type React from "react";
 import { LogoSign } from "@/components/common/logo-sign";
 import { env } from "@/env";
 import { GithubLogo } from "@/images/Github";
 import { HumaNumLogo } from "@/images/HumaNum";
 import { OpenEditionLogo } from "@/images/OpenEdition";
+import { getQuiztrUrl } from "@/lib/quiztr";
 
-type FooterProps = BoxProps;
+type FooterProps = BoxProps & {
+  /** Set on celluloid.huma-num.fr and in local dev, see lib/developer-credit.ts */
+  showDeveloperCredit?: boolean;
+};
 
-export const Footer: React.FC<FooterProps> = (props) => {
+export const Footer: React.FC<FooterProps> = ({
+  showDeveloperCredit = false,
+  ...props
+}) => {
   const t = useTranslations();
+  const locale = useLocale();
   return (
     <Box
       sx={{
@@ -132,6 +140,29 @@ export const Footer: React.FC<FooterProps> = (props) => {
                   ),
                 })}
               </Typography>
+              {showDeveloperCredit ? (
+                <Typography
+                  variant="body2"
+                  gutterBottom={true}
+                  className="text-white"
+                  sx={{
+                    textAlign: { lg: "left", sm: "center" },
+                  }}
+                >
+                  {t.rich("footer.developerCredit", {
+                    quiztr: (chunks) => (
+                      <Link
+                        href={getQuiztrUrl(locale)}
+                        target="_blank"
+                        rel="noopener"
+                        className="text-white"
+                      >
+                        {chunks}
+                      </Link>
+                    ),
+                  })}
+                </Typography>
+              ) : null}
               <Typography variant="body2" className="text-white">
                 {env.NEXT_PUBLIC_VERSION} - {env.NEXT_PUBLIC_STAGE}
               </Typography>

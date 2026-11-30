@@ -3,7 +3,8 @@
     "intro": "The development of <celluloid>Celluloid</celluloid> is led by Michaël Bourgatte and Laurent Tessier within a multidisciplinary <consortium>Huma-Num Consortium</consortium> gathering researchers mobilizing audiovisual corpora.",
     "opensource": {
       "github": "Celluloid is an Open Source project in Digital Humanities. The code and the instructions for use are freely available on <github>GitHub</github>.",
-      "prefix": "The version 2.0, \"Alphaville\", as well as its successive developments, are realized within the framework of the consortium Huma-Num <canevas>CANEVAS</canevas> (within the <mshpn>Maison des Sciences de l'Homme Paris Nord</mshpn>). This version is developed by Younès Benomar."
+      "prefix": "The version 2.0, \"Alphaville\", as well as its successive developments, are realized within the framework of the consortium Huma-Num <canevas>CANEVAS</canevas> (within the <mshpn>Maison des Sciences de l'Homme Paris Nord</mshpn>). This version is developed by Younès Benomar.",
+      "prefixWithCredit": "The version 2.0, \"Alphaville\", as well as its successive developments, are realized within the framework of the consortium Huma-Num <canevas>CANEVAS</canevas> (within the <mshpn>Maison des Sciences de l'Homme Paris Nord</mshpn>). This version is developed by Younès Benomar, creator of <quiztr>Quiztr</quiztr>."
     },
     "support": "Version 1.0 of Celluloid, \"Pierrot\", as well as its successive developments, were supported by the Catholic University of Paris, Saint Matthieu Foundation and La Paillasse projects incubator. This version was developed by Erwan Queffélec with the participation of Jean-Frédéric Bruzek, Souleymane Thiam and Guillaume Aichhorn.",
     "title": "About"
@@ -69,6 +70,7 @@
   },
   "footer": {
     "copyright": "<link>CC BY-NC</link> 2026 Consortium Canevas",
+    "developerCredit": "<quiztr>Quiztr, adaptive studying in 5 minutes a day</quiztr>",
     "legalNotice": "Legal notice",
     "termsAndConditions": "Terms & Conditions"
   },

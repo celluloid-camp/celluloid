@@ -9,6 +9,7 @@ import {
 import { headers } from "next/headers";
 import { Footer } from "@/components/common/footer";
 import { Header } from "@/components/common/header";
+import { shouldShowDeveloperCredit } from "@/lib/developer-credit";
 
 export default async function Layout({
   modal,
@@ -18,6 +19,7 @@ export default async function Layout({
   children: React.ReactNode;
 }) {
   const queryClient = new QueryClient();
+  const showDeveloperCredit = await shouldShowDeveloperCredit();
 
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
@@ -32,7 +34,7 @@ export default async function Layout({
         {modal}
         <Header />
         <Box sx={{ flexGrow: 1, pt: 6 }}>{children}</Box>
-        <Footer />
+        <Footer showDeveloperCredit={showDeveloperCredit} />
       </Box>
     </HydrationBoundary>
   );
