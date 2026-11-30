@@ -131,7 +131,8 @@ const authOptionsBase = {
   },
   trustedOrigins: [
     "*.localhost",
-    "http://127.0.0.1:3000",
+    "http://127.0.0.1:3000", // CI
+    "http://127.0.0.1:3100", // local dev
     "https://*.celluloid.me",
   ],
   hooks: {
