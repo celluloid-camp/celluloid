@@ -17,7 +17,10 @@ export function makeQueryClient() {
     }),
     defaultOptions: {
       queries: {
-        gcTime: 1000 * 60 * 60 * 24, // 24 hours
+        // 24 hours in the browser, to match the persisted cache. On the server a
+        // client is created per request, and a finite gcTime starts a timer that
+        // keeps it in memory until it fires. Infinity starts no timer.
+        gcTime: typeof window === "undefined" ? Infinity : 1000 * 60 * 60 * 24,
         refetchOnWindowFocus: true,
         retry: 2,
       },
